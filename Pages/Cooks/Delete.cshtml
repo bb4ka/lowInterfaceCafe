@@ -1,0 +1,27 @@
+@page
+@model RazorPagesMovie.Pages_Cooks.DeleteModel
+
+@{
+    ViewData["Title"] = "Удалить повара";
+}
+
+<h2 class="mb-3 text-danger">Удалить повара</h2>
+<p class="text-muted">Вы уверены, что хотите удалить эту запись?</p>
+
+<div class="card border-danger mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ФИО</dt>
+            <dd class="col-sm-9">@Model.Cook.FullName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Cook.PhoneNumber</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post" class="d-flex gap-2">
+    <input type="hidden" asp-for="Cook.CookId" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+</form>

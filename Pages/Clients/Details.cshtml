@@ -1,0 +1,31 @@
+@page
+@model RazorPagesMovie.Pages_Clients.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали клиента";
+}
+
+<h2 class="mb-4">Детали клиента</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Имя</dt>
+            <dd class="col-sm-9">@Model.Client.Name</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Client.PhoneNumber</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Client.Email</dd>
+
+            <dt class="col-sm-3">Дата регистрации</dt>
+            <dd class="col-sm-9">@Model.Client.RegistrationDate</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Client.ClientId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

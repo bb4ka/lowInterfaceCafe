@@ -1,0 +1,78 @@
+@page
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@model RazorPagesMovie.Pages.Orders.IndexModel
+@{
+    ViewData["Title"] = User.IsInRole("Admin") ? "Все заказы" : "Мои заказы";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<p>
+    <a asp-page="CreateWithDetails" class="btn btn-success">
+        @(User.IsInRole("Client") ? "Создать заказ" : "Новый заказ")
+    </a>
+</p>
+
+@if (Model.Orders == null || !Model.Orders.Any())
+{
+    <div class="alert alert-info">
+        @(User.IsInRole("Client") ? "У вас пока нет заказов" : "Нет заказов в системе")
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>№</th>
+                @if (User.IsInRole("Admin"))
+                {
+                    <th>Клиент</th>
+                    <th>Официант</th>
+                    <th>Повар</th>
+                }
+                <th>Стол</th>
+                <th>Тип</th>
+                <th>Статус</th>
+                <th>Дата</th>
+                <th>Сумма</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.OrderId</td>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <td>@order.Client?.Name</td>
+                        <td>@order.Waiter?.FullName</td>
+                        <td>@order.Cook?.FullName</td>
+                    }
+                <td>№@order.Table?.TableId</td>
+                <td>@order.OrderType</td>
+                <td>
+                    <span class="badge
+                                @(order.Status == "выдан" ? "bg-success" :
+                                                        order.Status == "готов" ? "bg-info" :
+                                                        order.Status == "готовится" ? "bg-warning" :
+                                                        order.Status == "отменён" ? "bg-danger" : "bg-secondary")">
+                            @order.Status
+                        </span>
+                    </td>
+                    <td>@order.OrderDatetime</td>
+                    <td><strong>@order.TotalPrice руб.</strong></td>
+                    <td>
+                        <a asp-page="./Details" asp-route-id="@order.OrderId" class="btn btn-sm btn-info">Детали</a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-page="./Edit" asp-route-id="@order.OrderId" class="btn btn-sm btn-warning">Изменить</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

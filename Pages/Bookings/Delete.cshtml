@@ -1,0 +1,39 @@
+@page
+@model RazorPagesMovie.Pages_Bookings.DeleteModel
+
+@{
+    ViewData["Title"] = "Отменить бронирование";
+}
+
+<h2 class="mb-3 text-danger">Отменить бронирование</h2>
+<p class="text-muted">Вы уверены, что хотите отменить это бронирование?</p>
+
+<div class="card border-danger mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Стол</dt>
+            <dd class="col-sm-9">№@Model.Booking.Table?.TableId</dd>
+
+            <dt class="col-sm-3">Дата</dt>
+            <dd class="col-sm-9">@Model.Booking.BookingDatetime</dd>
+
+            <dt class="col-sm-3">Время</dt>
+            <dd class="col-sm-9">@Model.Booking.BookingTime</dd>
+
+            <dt class="col-sm-3">Пожелания</dt>
+            <dd class="col-sm-9">@Model.Booking.Preferences</dd>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <dt class="col-sm-3">Клиент</dt>
+                <dd class="col-sm-9">@((Model.Booking.Client?.Name) ?? $"Клиент #{Model.Booking.ClientId}")</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<form method="post" class="d-flex gap-2">
+    <input type="hidden" asp-for="Booking.BookingId" />
+    <button type="submit" class="btn btn-danger">Отменить</button>
+    <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+</form>

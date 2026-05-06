@@ -1,0 +1,46 @@
+@page
+@model RazorPagesMovie.Pages_Clients.EditModel
+
+@{
+    ViewData["Title"] = "Редактировать клиента";
+}
+
+<h2 class="mb-4">Редактировать клиента</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Client.ClientId" />
+
+            <div class="mb-3">
+                <label asp-for="Client.Name" class="form-label"></label>
+                <input asp-for="Client.Name" class="form-control" />
+                <span asp-validation-for="Client.Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Client.PhoneNumber" class="form-label"></label>
+                <input asp-for="Client.PhoneNumber" class="form-control" />
+                <span asp-validation-for="Client.PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Client.Email" class="form-label"></label>
+                <input asp-for="Client.Email" class="form-control" />
+                <span asp-validation-for="Client.Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Client.RegistrationDate" class="form-label"></label>
+                <input asp-for="Client.RegistrationDate" class="form-control" type="date" />
+                <span asp-validation-for="Client.RegistrationDate" class="text-danger"></span>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Сохранить</button>
+                <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

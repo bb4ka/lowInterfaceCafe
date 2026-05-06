@@ -1,0 +1,25 @@
+@page
+@model RazorPagesMovie.Pages_Waiters.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали официанта";
+}
+
+<h2 class="mb-4">Детали официанта</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ФИО</dt>
+            <dd class="col-sm-9">@Model.Waiter.FullName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Waiter.PhoneNumber</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Waiter.WaiterId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

@@ -1,0 +1,94 @@
+@page
+@model RazorPagesMovie.Pages_Orders.EditModel
+
+@{
+    ViewData["Title"] = "Редактировать заказ";
+}
+
+<h2 class="mb-4">Редактировать заказ</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Order.OrderId" />
+
+            <input type="hidden" asp-for="Order.ClientId" />
+            <input type="hidden" asp-for="Order.WaiterId" />
+            <input type="hidden" asp-for="Order.CookId" />
+            <input type="hidden" asp-for="Order.TableId" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Клиент (ID)</label>
+                    <input asp-for="Order.ClientId" class="form-control" readonly />
+                    <span class="text-muted small">Изменить клиента нельзя</span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Стол</label>
+                    <select asp-for="Order.TableId" class="form-select" asp-items="ViewBag.TableId"></select>
+                    <span asp-validation-for="Order.TableId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Официант</label>
+                    <select asp-for="Order.WaiterId" class="form-select" asp-items="ViewBag.WaiterId"></select>
+                    <span asp-validation-for="Order.WaiterId" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Повар</label>
+                    <select asp-for="Order.CookId" class="form-select" asp-items="ViewBag.CookId"></select>
+                    <span asp-validation-for="Order.CookId" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Order.OrderType" class="form-label">Тип заказа</label>
+                <select asp-for="Order.OrderType" class="form-select">
+                    <option value="на месте">На месте</option>
+                    <option value="на вынос">На вынос</option>
+                </select>
+                <span asp-validation-for="Order.OrderType" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Order.Status" class="form-label">Статус</label>
+                <select asp-for="Order.Status" class="form-select">
+                    <option value="в ожидании">В ожидании</option>
+                    <option value="готовится">Готовится</option>
+                    <option value="готов">Готов</option>
+                    <option value="выдан">Выдан</option>
+                    <option value="отменён">Отменён</option>
+                </select>
+                <span asp-validation-for="Order.Status" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Order.OrderDatetime" class="form-label">Дата заказа</label>
+                <input asp-for="Order.OrderDatetime" class="form-control" type="date" />
+                <span asp-validation-for="Order.OrderDatetime" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Order.TotalPrice" class="form-label">Сумма</label>
+                <input asp-for="Order.TotalPrice" class="form-control" />
+                <span asp-validation-for="Order.TotalPrice" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Сохранить</button>
+                <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

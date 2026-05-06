@@ -1,0 +1,40 @@
+@page
+@model RazorPagesMovie.Pages_Bookings.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали бронирования";
+}
+
+<h2 class="mb-4">Детали бронирования</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Стол</dt>
+            <dd class="col-sm-9">№@Model.Booking.Table?.TableId</dd>
+
+            <dt class="col-sm-3">Дата</dt>
+            <dd class="col-sm-9">@Model.Booking.BookingDatetime</dd>
+
+            <dt class="col-sm-3">Время</dt>
+            <dd class="col-sm-9">@Model.Booking.BookingTime</dd>
+
+            <dt class="col-sm-3">Пожелания</dt>
+            <dd class="col-sm-9">@Model.Booking.Preferences</dd>
+
+            <dt class="col-sm-3">Статус</dt>
+            <dd class="col-sm-9">@Model.Booking.Status</dd>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <dt class="col-sm-3">Клиент</dt>
+                <dd class="col-sm-9">@((Model.Booking.Client?.Name) ?? $"Клиент #{Model.Booking.ClientId}")</dd>
+            }
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Booking.BookingId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

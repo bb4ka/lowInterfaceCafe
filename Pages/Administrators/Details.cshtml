@@ -1,0 +1,28 @@
+@page
+@model RazorPagesMovie.Pages_Administrators.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали администратора";
+}
+
+<h2 class="mb-4">Детали администратора</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ФИО</dt>
+            <dd class="col-sm-9">@Model.Administrator.FullName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Administrator.PhoneNumber</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Administrator.Email</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Administrator.AdminId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

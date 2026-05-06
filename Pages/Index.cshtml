@@ -1,0 +1,83 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+<div class="text-center mt-5">
+    <h1 class="display-4">Добро пожаловать, @User.Identity?.Name!</h1>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="alert alert-info mt-4">
+            <h4>Панель администратора</h4>
+            <p>Используйте меню навигации для управления системой</p>
+        </div>
+        <div class="row mt-4 g-3">
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>Статистика</h5>
+                        <a asp-page="/Statistics/DailyReport" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>Клиенты</h5>
+                        <a asp-page="/Clients/Index" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>Блюда</h5>
+                        <a asp-page="/Dishes/Index" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>Заказы</h5>
+                        <a asp-page="/Orders/Index" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm h-100">
+                    <div class="card-body">
+                        <h5>Бронирования</h5>
+                        <a asp-page="/Bookings/Index" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else if (User.IsInRole("Client"))
+    {
+        <div class="row mt-5 g-3">
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Мои заказы</h5>
+                        <p class="card-text">Посмотрите историю заказов</p>
+                        <a asp-page="/Orders/Index" class="btn btn-primary">Открыть</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Мои бронирования</h5>
+                        <p class="card-text">Управляйте бронированиями столиков</p>
+                        <a asp-page="/Bookings/Index" class="btn btn-primary">Открыть</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

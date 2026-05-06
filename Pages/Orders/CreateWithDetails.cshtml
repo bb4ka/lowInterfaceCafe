@@ -1,0 +1,97 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@model RazorPagesMovie.Pages.Orders.CreateWithDetailsModel
+@{
+    ViewData["Title"] = "Создать заказ";
+}
+
+<h2>Новый заказ</h2>
+
+<form method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Информация о заказе</h4>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="mb-3">
+                    <label class="form-label">Официант</label>
+                    <select asp-for="Order.WaiterId" class="form-select" asp-items="ViewBag.Waiters"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Повар</label>
+                    <select asp-for="Order.CookId" class="form-select" asp-items="ViewBag.Cooks"></select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Статус</label>
+                    <select asp-for="Order.Status" class="form-select">
+                        <option value="в ожидании">В ожидании</option>
+                        <option value="готовится">Готовится</option>
+                        <option value="готов">Готов</option>
+                        <option value="выдан">Выдан</option>
+                        <option value="отменён">Отменён</option>
+                    </select>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label class="form-label">Стол</label>
+                <select asp-for="Order.TableId" class="form-select" asp-items="ViewBag.Tables"></select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Тип заказа</label>
+                <select asp-for="Order.OrderType" class="form-select">
+                    <option value="на месте">На месте</option>
+                    <option value="на вынос">На вынос</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <h4>Выберите блюда</h4>
+            <div id="dishes-container">
+                <div class="dish-item mb-3 border p-3 rounded">
+                    <div class="mb-2">
+                        <label class="form-label">Блюдо</label>
+                        <select name="DishIds" class="form-select dish-select" asp-items="ViewBag.Dishes"></select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Количество</label>
+                        <input type="number" name="Quantities" class="form-control" value="1" min="1" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label">Комментарий</label>
+                        <input type="text" name="Comments" class="form-control" placeholder="Особые пожелания" />
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-secondary" onclick="addDish()">+ Добавить блюдо</button>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success btn-lg">Оформить заказ</button>
+        <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        function addDish() {
+            const container = document.getElementById('dishes-container');
+            const dishItem = container.querySelector('.dish-item').cloneNode(true);
+
+            dishItem.querySelectorAll('input').forEach(input => {
+                if (input.type === 'number') input.value = 1;
+                else input.value = '';
+            });
+
+            container.appendChild(dishItem);
+        }
+    </script>
+}

@@ -1,0 +1,28 @@
+@page
+@model RazorPagesMovie.Pages_Tables.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали стола";
+}
+
+<h2 class="mb-4">Детали стола</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Номер</dt>
+            <dd class="col-sm-9">@Model.Table.TableId</dd>
+
+            <dt class="col-sm-3">Мест</dt>
+            <dd class="col-sm-9">@Model.Table.Seats</dd>
+
+            <dt class="col-sm-3">Тип</dt>
+            <dd class="col-sm-9">@Model.Table.Type</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Table.TableId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

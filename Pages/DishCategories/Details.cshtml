@@ -1,0 +1,25 @@
+@page
+@model RazorPagesMovie.Pages_DishCategories.DetailsModel
+
+@{
+    ViewData["Title"] = "Детали категории";
+}
+
+<h2 class="mb-4">Детали категории</h2>
+
+<div class="card shadow-sm mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Название</dt>
+            <dd class="col-sm-9">@Model.Dishcategory.CategoryName</dd>
+
+            <dt class="col-sm-3">Тип</dt>
+            <dd class="col-sm-9">@Model.Dishcategory.Type</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-page="./Edit" asp-route-id="@Model.Dishcategory.CategoryId" class="btn btn-warning">Изменить</a>
+    <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+</div>

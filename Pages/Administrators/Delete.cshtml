@@ -1,0 +1,30 @@
+@page
+@model RazorPagesMovie.Pages_Administrators.DeleteModel
+
+@{
+    ViewData["Title"] = "Удалить администратора";
+}
+
+<h2 class="mb-3 text-danger">Удалить администратора</h2>
+<p class="text-muted">Вы уверены, что хотите удалить эту запись?</p>
+
+<div class="card border-danger mb-3">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">ФИО</dt>
+            <dd class="col-sm-9">@Model.Administrator.FullName</dd>
+
+            <dt class="col-sm-3">Телефон</dt>
+            <dd class="col-sm-9">@Model.Administrator.PhoneNumber</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Administrator.Email</dd>
+        </dl>
+    </div>
+</div>
+
+<form method="post" class="d-flex gap-2">
+    <input type="hidden" asp-for="Administrator.AdminId" />
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a asp-page="./Index" class="btn btn-secondary">Отмена</a>
+</form>

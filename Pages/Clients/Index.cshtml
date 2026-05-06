@@ -1,0 +1,50 @@
+@page
+@model RazorPagesMovie.Pages_Clients.IndexModel
+
+@{
+    ViewData["Title"] = "Клиенты";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Клиенты</h1>
+    <a asp-page="Create" class="btn btn-primary">+ Добавить клиента</a>
+</div>
+
+@if (Model.Client == null || !Model.Client.Any())
+{
+    <div class="alert alert-info">Пока нет клиентов.</div>
+}
+else
+{
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Имя</th>
+                        <th>Телефон</th>
+                        <th>Email</th>
+                        <th>Регистрация</th>
+                        <th class="text-end">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Client)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.PhoneNumber</td>
+                        <td>@item.Email</td>
+                        <td>@item.RegistrationDate</td>
+                        <td class="text-end">
+                            <a asp-page="./Details" asp-route-id="@item.ClientId" class="btn btn-sm btn-info">Детали</a>
+                            <a asp-page="./Edit" asp-route-id="@item.ClientId" class="btn btn-sm btn-warning">Изменить</a>
+                            <a asp-page="./Delete" asp-route-id="@item.ClientId" class="btn btn-sm btn-outline-danger">Удалить</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

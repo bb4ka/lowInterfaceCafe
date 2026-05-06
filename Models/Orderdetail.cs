@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace RazorPagesMovie.Models;
+
+public partial class Orderdetail
+{
+    public int OrderDetailId { get; set; }
+
+    public int OrderId { get; set; }
+
+    public int DishId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public string? Comment { get; set; }
+
+    public virtual ICollection<Compositionofthedish> Compositionofthedishes { get; set; } = new List<Compositionofthedish>();
+
+    public virtual Dish Dish { get; set; } = null!;
+
+    public virtual Order Order { get; set; } = null!;
+}

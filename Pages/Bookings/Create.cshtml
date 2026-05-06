@@ -1,0 +1,58 @@
+@page
+@model RazorPagesMovie.Pages_Bookings.CreateModel
+
+@{
+    ViewData["Title"] = "Новое бронирование";
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="mb-3">
+                    <label asp-for="Booking.ClientId" class="form-label"></label>
+                    <select asp-for="Booking.ClientId" class="form-select" asp-items="ViewBag.ClientId"></select>
+                    <span asp-validation-for="Booking.ClientId" class="text-danger"></span>
+                </div>
+            }
+
+            <div class="mb-3">
+                <label asp-for="Booking.TableId" class="form-label"></label>
+                <select asp-for="Booking.TableId" class="form-select" asp-items="ViewBag.TableId"></select>
+                <span asp-validation-for="Booking.TableId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Booking.BookingDatetime" class="form-label"></label>
+                <input asp-for="Booking.BookingDatetime" class="form-control" type="date" />
+                <span asp-validation-for="Booking.BookingDatetime" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Booking.BookingTime" class="form-label"></label>
+                <input asp-for="Booking.BookingTime" class="form-control" type="time" />
+                <span asp-validation-for="Booking.BookingTime" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Booking.Preferences" class="form-label"></label>
+                <input asp-for="Booking.Preferences" class="form-control" placeholder="Пожелания к столу" />
+                <span asp-validation-for="Booking.Preferences" class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">Забронировать</button>
+                <a asp-page="Index" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

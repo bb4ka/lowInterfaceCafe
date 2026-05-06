@@ -1,0 +1,212 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize(Roles = "Admin")]
+@model RazorPagesMovie.Pages.Statistics.DailyReportModel
+@{
+    ViewData["Title"] = "Статистика за день";
+}
+
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Статистика за день</h2>
+        <div>
+            <form method="get" class="d-inline-flex gap-2">
+                <input type="date" name="selectedDate" class="form-control"
+                       value="@Model.SelectedDate.ToString("yyyy-MM-dd")"
+                       max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                <button type="submit" class="btn btn-primary">Показать</button>
+            </form>
+            <a asp-page="/Index" class="btn btn-secondary ms-2">Назад</a>
+        </div>
+    </div>
+
+    @if (Model.Statistics != null)
+    {
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Всего заказов</h5>
+                        <h2 class="mb-0">@Model.Statistics.TotalOrders</h2>
+                        <small>Выполнено: @Model.Statistics.CompletedOrders</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Выручка</h5>
+                        <h2 class="mb-0">@Model.Statistics.CompletedRevenue ₽</h2>
+                        <small>Всего: @Model.Statistics.TotalRevenue ₽</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Бронирования</h5>
+                        <h2 class="mb-0">@Model.Statistics.TotalBookings</h2>
+                        <small>Активных: @Model.Statistics.ActiveBookings</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Клиенты</h5>
+                        <h2 class="mb-0">@Model.Statistics.UniqueClients</h2>
+                        <small>Блюд продано: @Model.Statistics.DishesSold</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Статус заказов</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                Выполнено: <strong>@Model.Statistics.CompletedOrders</strong>
+                            </li>
+                            <li class="mb-2">
+                                Активных: <strong>@Model.Statistics.ActiveOrders</strong>
+                            </li>
+                            <li class="mb-2">
+                                Отменено: <strong>@Model.Statistics.CancelledOrders</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Статус бронирований</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2">
+                                Активных: <strong>@Model.Statistics.ActiveBookings</strong>
+                            </li>
+                            <li class="mb-2">
+                                Завершено: <strong>@Model.Statistics.CompletedBookings</strong>
+                            </li>
+                            <li class="mb-2">
+                                Отменено: <strong>@Model.Statistics.CancelledBookings</strong>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Средний чек</h5>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="mb-2">
+                            @if (Model.Statistics.CompletedOrders > 0)
+                            {
+                                @Math.Round(Model.Statistics.CompletedRevenue / Model.Statistics.CompletedOrders, 2)
+                            }
+                            else
+                            {
+                                <text>0</text>
+                            }
+                            ₽
+                        </h3>
+                        <small class="text-muted">На основе выполненных заказов</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.PopularDishes != null && Model.PopularDishes.Any())
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Популярные блюда</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Блюдо</th>
+                                    <th>Категория</th>
+                                    <th>Заказов</th>
+                                    <th>Продано</th>
+                                    <th>Выручка</th>
+                                    <th>Ср. кол-во</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int rank = 1;
+                                }
+                                @foreach (var dish in Model.PopularDishes)
+                                {
+                                    <tr>
+                                        <td>
+                                                <span>@rank</span>
+                                        </td>
+                                        <td><strong>@dish.DishName</strong></td>
+                                        <td><span class="badge bg-light text-dark">@dish.Category</span></td>
+                                        <td>@dish.TimesOrdered</td>
+                                        <td><strong>@dish.TotalQuantity шт</strong></td>
+                                        <td><strong>@dish.Revenue ₽</strong></td>
+                                        <td>@dish.AvgQuantityPerOrder</td>
+                                    </tr>
+                                    rank++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <strong>Нет данных о популярных блюдах за выбранную дату</strong>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <strong>Нет данных за выбранную дату</strong>
+        </div>
+    }
+</div>
+
+<style>
+    .card {
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        border: 1px solid #ddd;
+    }
+
+    .card-header {
+        background-color: #ffffff;
+        color: #000000;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .card-body h2 {
+        font-size: 2.5rem;
+        font-weight: bold;
+    }
+</style>
